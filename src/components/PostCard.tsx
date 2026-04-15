@@ -1,36 +1,42 @@
 import React from "react";
-import { StyleSheet, View, Text, Image } from "react-native";
+import { StyleSheet, View, Text, Image, Pressable } from "react-native";
 import { Post } from "../api/posts";
+import AuthorHeader from "./AuthorHeader";
+import Footer from "./Footer";
+import Paid from "./Paid";
 
 type Props = {
     post: Post;
 };
 
 const PostCard = ({ post }: Props) => {
+    const isPaid = post.tier === "paid";
     return (
         <View style={styles.card}>
-            <View style={styles.header}>
+            <AuthorHeader author={post.author} />
+
+            <View style={styles.imageWrapper}>
                 <Image
-                    source={require("../images/avatar.png")}
-                    style={styles.avatar}
+                    source={{ uri: post.coverUrl }}
+                    style={styles.cover}
+                    blurRadius={isPaid ? 10 : 0}
+                    resizeMode="cover"
                 />
-                <Text style={styles.author}>Автор</Text>
+
+                {isPaid && <Paid />}
             </View>
 
-            <Image
-                source={require("../images/image_1.png")}
-                style={styles.cover}
-                resizeMode="cover"
-            />
-
-            <View style={styles.content}>
-                <Text style={styles.text}>текст поста</Text>
-            </View>
-
-            <View style={styles.footer}>
-                <Text style={styles.meta}>❤️ 12</Text>
-                <Text style={styles.meta}>💬 5</Text>
-            </View>
+            {isPaid ? (
+                <View style={styles.placeholder}>
+                    <View style={styles.lineShort} />
+                    <View style={styles.line} />
+                </View>
+            ) : (
+                <View style={styles.content}>
+                    <Text style={styles.text}>{post.preview}</Text>
+                    <Footer post={post} />
+                </View>
+            )}
         </View>
     );
 };
@@ -40,51 +46,74 @@ export default PostCard;
 const styles = StyleSheet.create({
     card: {
         backgroundColor: "#fff",
-        padding: 12,
         marginHorizontal: 12,
+        marginTop: 12,
         marginBottom: 12,
+        borderRadius: 12,
     },
-
-    header: {
-        flexDirection: "row",
-        alignItems: "center",
-        marginBottom: 8,
-    },
-
-    avatar: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        marginRight: 8,
-    },
-
-    author: {
-        fontSize: 16,
-        fontWeight: "600",
+    headerWrapper: {
+        paddingHorizontal: 16,
+        paddingTop: 16,
     },
 
     cover: {
         width: "100%",
         height: 200,
-        marginBottom: 8,
     },
 
     content: {
-        marginBottom: 8,
+        backgroundColor: "#fff",
     },
 
     text: {
         fontSize: 14,
         lineHeight: 20,
+        paddingTop: 20,
     },
-
-    footer: {
-        flexDirection: "row",
+    paidContainer: {
+        padding: 12,
+        backgroundColor: "#F3F3F3",
+        borderRadius: 8,
     },
 
     meta: {
         marginRight: 12,
         fontSize: 13,
         color: "#666",
+        backgroundColor: "rgba(239, 242, 247, 1)",
+        padding: 12,
+        borderRadius: 14,
+    },
+    imageWrapper: {
+        position: "relative",
+        overflow: "hidden",
+    },
+
+    button: {
+        backgroundColor: "#6C38FF",
+        paddingVertical: 10,
+        paddingHorizontal: 20,
+        borderRadius: 8,
+    },
+
+    placeholder: {
+        paddingHorizontal: 12,
+        paddingVertical: 8,
+        backgroundColor: "#fff",
+    },
+
+    line: {
+        height: 28,
+        backgroundColor: "#E0E0E0",
+        borderRadius: 12,
+        marginBottom: 8,
+    },
+
+    lineShort: {
+        height: 20,
+        backgroundColor: "#E0E0E0",
+        borderRadius: 10,
+        width: "60%",
+        marginBottom: 8,
     },
 });
