@@ -4,13 +4,16 @@ import { Post } from "../api/posts";
 import AuthorHeader from "./AuthorHeader";
 import Footer from "./Footer";
 import Paid from "./Paid";
+import { useState } from "react";
 
 type Props = {
     post: Post;
 };
 
 const PostCard = ({ post }: Props) => {
+    const [expanded, setExpanded] = useState(false);
     const isPaid = post.tier === "paid";
+
     return (
         <View style={styles.card}>
             <AuthorHeader author={post.author} />
@@ -33,7 +36,17 @@ const PostCard = ({ post }: Props) => {
                 </View>
             ) : (
                 <View style={styles.content}>
-                    <Text style={styles.text}>{post.preview}</Text>
+                    <Text
+                        style={styles.text}
+                        numberOfLines={expanded ? undefined : 2}
+                    >
+                        {post.preview}
+                    </Text>
+                    {!expanded && (
+                        <Pressable onPress={() => setExpanded(true)}>
+                            <Text style={styles.more}>Показать больше</Text>
+                        </Pressable>
+                    )}
                     <Footer post={post} />
                 </View>
             )}
@@ -115,5 +128,10 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         width: "60%",
         marginBottom: 8,
+    },
+    more: {
+        color: "#6C38FF",
+        marginTop: 4,
+        fontSize: 14,
     },
 });

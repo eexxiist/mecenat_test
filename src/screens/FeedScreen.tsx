@@ -3,7 +3,6 @@ import { FlatList, Text, View, Image, Pressable } from "react-native";
 import PostCard from "../components/PostCard";
 import { getPosts } from "../api/posts";
 import { StyleSheet } from "react-native";
-import AuthorHeader from "../components/AuthorHeader";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 const FeedScreen = () => {
